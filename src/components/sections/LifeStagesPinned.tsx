@@ -20,7 +20,7 @@ const stages = [
     headline: 'Nurturing Growth and Potential',
     description: 'Specialized care for children and youth with complex needs, focusing on developmental milestones and community integration.',
     funding: ['FSCD', 'Private Pay'],
-    href: '/services/children-youth',
+    href: '/children-youth',
     image: '/images/children-youth.jpg',
     bgColor: '#fdf8f5', // warm cream
   },
@@ -31,7 +31,7 @@ const stages = [
     headline: 'Empowering Independence',
     description: 'Comprehensive support programs designed to foster independence, skill development, and active community participation for adults.',
     funding: ['PDD', 'Private Pay'],
-    href: '/services/adults',
+    href: '/adult-support',
     image: '/images/adult-independence.jpg',
     bgColor: '#f0f7f4', // soft sage
   },
@@ -42,7 +42,7 @@ const stages = [
     headline: 'Dignity in Later Years',
     description: 'Compassionate care for aging individuals, ensuring comfort, safety, and a high quality of life in their senior years.',
     funding: ['Private Pay'],
-    href: '/services/seniors',
+    href: '/senior-care',
     image: '/images/senior-care.jpg',
     bgColor: '#fdf8f5', // warm neutral
   },

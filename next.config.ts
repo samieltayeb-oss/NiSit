@@ -14,6 +14,35 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/services/children-youth',
+        destination: '/children-youth',
+        permanent: true,
+      },
+      {
+        source: '/services/adults',
+        destination: '/adult-support',
+        permanent: true,
+      },
+      {
+        source: '/services/adult-support',
+        destination: '/adult-support',
+        permanent: true,
+      },
+      {
+        source: '/services/seniors',
+        destination: '/senior-care',
+        permanent: true,
+      },
+      {
+        source: '/services/senior-care',
+        destination: '/senior-care',
+        permanent: true,
+      },
+    ]
+  },
   async headers() {
     return [
       {
