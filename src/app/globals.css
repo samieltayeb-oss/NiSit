@@ -604,3 +604,116 @@ body {
 .step-line.completed {
   background: var(--color-primary-400);
 }
+
+/* ============================================================
+   PRINT / SAVE AS PDF STYLES
+   ============================================================ */
+
+@media print {
+  /* 1. Force exact color rendering & background printing */
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* 2. Hide global layout chrome (Navbar, Footer, StickyActionBar) */
+  header,
+  footer,
+  nav,
+  .skip-link,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* 3. Reset document flow so pagination is clean and unbounded */
+  html,
+  body,
+  main {
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    position: static !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* 4. Disable motion transforms and clipping */
+  [style*="transform"],
+  [style*="opacity"] {
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  div,
+  section,
+  article {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  section {
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+    margin-bottom: 2rem !important;
+  }
+
+  /* 5. Force text visibility on dark/accent backgrounds */
+  .bg-slate-900 {
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+  }
+
+  .bg-emerald-900 {
+    background-color: #064e3b !important;
+    color: #ffffff !important;
+  }
+
+  .bg-emerald-500 {
+    background-color: #10b981 !important;
+    color: #022c22 !important;
+  }
+
+  .text-white {
+    color: #ffffff !important;
+  }
+
+  .text-emerald-100 {
+    color: #d1fae5 !important;
+  }
+
+  .text-emerald-200 {
+    color: #a7f3d0 !important;
+  }
+
+  .text-emerald-300 {
+    color: #6ee7b7 !important;
+  }
+
+  .text-emerald-400 {
+    color: #34d399 !important;
+  }
+
+  .text-slate-300 {
+    color: #cbd5e1 !important;
+  }
+
+  .text-slate-600 {
+    color: #475569 !important;
+  }
+
+  .text-slate-900 {
+    color: #0f172a !important;
+  }
+}
+

@@ -258,7 +258,7 @@ Investment: CAD $${PROPOSAL_CONFIG.pricing.launch.toLocaleString()}`,
 
           {/* Interactive Deliverable Tabs */}
           <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <div className="flex overflow-x-auto border-b border-slate-100 bg-slate-50/50 p-2 gap-1 scrollbar-none">
+            <div className="flex overflow-x-auto border-b border-slate-100 bg-slate-50/50 p-2 gap-1 scrollbar-none print:hidden">
               {[
                 { id: 'brand', label: 'Brand & Creative' },
                 { id: 'experience', label: '14 Custom Pages' },
@@ -282,8 +282,8 @@ Investment: CAD $${PROPOSAL_CONFIG.pricing.launch.toLocaleString()}`,
               ))}
             </div>
 
-            <div className="p-6 sm:p-8">
-              {activeDeliverableTab === 'brand' && (
+            <div className="p-6 sm:p-8 space-y-8 print:space-y-6">
+              <div className={activeDeliverableTab === 'brand' ? 'block' : 'hidden print:block'}>
                 <div className="space-y-4">
                   <h3 className="text-lg font-bold text-slate-900">Brand & Creative System</h3>
                   <p className="text-xs sm:text-sm text-slate-600">Refined visual identity honoring NiSit’s core mission.</p>
@@ -294,9 +294,9 @@ Investment: CAD $${PROPOSAL_CONFIG.pricing.launch.toLocaleString()}`,
                     <li className="flex items-center gap-2"><Check size={15} className="text-emerald-600" /> Bespoke 14-image campaign photography</li>
                   </ul>
                 </div>
-              )}
+              </div>
 
-              {activeDeliverableTab === 'experience' && (
+              <div className={activeDeliverableTab === 'experience' ? 'block' : 'hidden print:block'}>
                 <div className="space-y-4">
                   <h3 className="text-lg font-bold text-slate-900">14 Purpose-Built Digital Pages</h3>
                   <p className="text-xs sm:text-sm text-slate-600">Full information architecture covering every care offering.</p>
@@ -317,9 +317,9 @@ Investment: CAD $${PROPOSAL_CONFIG.pricing.launch.toLocaleString()}`,
                     <span className="p-2 rounded-lg bg-slate-50 border border-slate-100">14. Residential Care</span>
                   </div>
                 </div>
-              )}
+              </div>
 
-              {activeDeliverableTab === 'motion' && (
+              <div className={activeDeliverableTab === 'motion' ? 'block' : 'hidden print:block'}>
                 <div className="space-y-4">
                   <h3 className="text-lg font-bold text-slate-900">“Care In Motion” Interactive System</h3>
                   <p className="text-xs sm:text-sm text-slate-600">Restrained, high-end motion designed to build emotional resonance.</p>
@@ -332,9 +332,9 @@ Investment: CAD $${PROPOSAL_CONFIG.pricing.launch.toLocaleString()}`,
                     <li className="flex items-center gap-2"><Check size={15} className="text-emerald-600" /> Decoupled footer reveal transform</li>
                   </ul>
                 </div>
-              )}
+              </div>
 
-              {activeDeliverableTab === 'mobile' && (
+              <div className={activeDeliverableTab === 'mobile' ? 'block' : 'hidden print:block'}>
                 <div className="space-y-4">
                   <h3 className="text-lg font-bold text-slate-900">Mobile Experience Rebuild</h3>
                   <p className="text-xs sm:text-sm text-slate-600">Designed intentionally for touch — not simply scaled down from desktop.</p>
@@ -345,9 +345,9 @@ Investment: CAD $${PROPOSAL_CONFIG.pricing.launch.toLocaleString()}`,
                     <li className="flex items-center gap-2"><Check size={15} className="text-emerald-600" /> iOS safe-area inset compliance</li>
                   </ul>
                 </div>
-              )}
+              </div>
 
-              {activeDeliverableTab === 'conversion' && (
+              <div className={activeDeliverableTab === 'conversion' ? 'block' : 'hidden print:block'}>
                 <div className="space-y-4">
                   <h3 className="text-lg font-bold text-slate-900">Lead Conversion Engine</h3>
                   <p className="text-xs sm:text-sm text-slate-600">Guided pathways to turn family interest into consultations.</p>
@@ -358,9 +358,9 @@ Investment: CAD $${PROPOSAL_CONFIG.pricing.launch.toLocaleString()}`,
                     <li className="flex items-center gap-2"><Check size={15} className="text-emerald-600" /> Resend integration readiness</li>
                   </ul>
                 </div>
-              )}
+              </div>
 
-              {activeDeliverableTab === 'accessibility' && (
+              <div className={activeDeliverableTab === 'accessibility' ? 'block' : 'hidden print:block'}>
                 <div className="space-y-4">
                   <h3 className="text-lg font-bold text-slate-900">Accessibility Foundation</h3>
                   <p className="text-xs sm:text-sm text-slate-600">Designed and tested toward WCAG 2.2 AA standards.</p>
@@ -371,9 +371,9 @@ Investment: CAD $${PROPOSAL_CONFIG.pricing.launch.toLocaleString()}`,
                     <li className="flex items-center gap-2"><Check size={15} className="text-emerald-600" /> Screen-reader semantic structure</li>
                   </ul>
                 </div>
-              )}
+              </div>
 
-              {activeDeliverableTab === 'seo' && (
+              <div className={activeDeliverableTab === 'seo' ? 'block' : 'hidden print:block'}>
                 <div className="space-y-4">
                   <h3 className="text-lg font-bold text-slate-900">Technical SEO & Infrastructure</h3>
                   <p className="text-xs sm:text-sm text-slate-600">Built for search visibility and rapid performance.</p>
@@ -384,7 +384,7 @@ Investment: CAD $${PROPOSAL_CONFIG.pricing.launch.toLocaleString()}`,
                     <li className="flex items-center gap-2"><Check size={15} className="text-emerald-600" /> Dynamic XML sitemap & robots.txt</li>
                   </ul>
                 </div>
-              )}
+              </div>
             </div>
           </div>
         </section>
