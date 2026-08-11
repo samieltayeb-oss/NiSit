@@ -1,26 +1,606 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   NISIT CARE HOMES — DESIGN SYSTEM
+   Premium Design Tokens
+   ============================================================ */
+
+@theme {
+  /* --- Colour Palette --- */
+
+  /* Primary: Nisit Magenta */
+  --color-primary-50: #fdf1f8;
+  --color-primary-100: #fae4f2;
+  --color-primary-200: #f6c9e5;
+  --color-primary-300: #f0a0d0;
+  --color-primary-400: #e46bb2;
+  --color-primary-500: #c70a70;
+  --color-primary-600: #b50763;
+  --color-primary-700: #980451;
+  --color-primary-800: #7d0545;
+  --color-primary-900: #68083b;
+
+  /* Secondary: Forest Green */
+  --color-secondary-50: #f0f9f5;
+  --color-secondary-100: #d7f0e6;
+  --color-secondary-200: #a8dfc8;
+  --color-secondary-300: #71c4a3;
+  --color-secondary-400: #3ca47e;
+  --color-secondary-500: #1a8460;
+  --color-secondary-600: #0d6b4d;
+  --color-secondary-700: #065f46;
+  --color-secondary-800: #044d37;
+  --color-secondary-900: #033828;
+
+  /* Accent: Warm Amber */
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+
+  /* Surface */
+  --color-surface-warm: #fdf8f5;
+  --color-surface-sage: #f0f7f4;
+  --color-surface-white: #ffffff;
+  --color-surface-elevated: #fafaf9;
+
+  /* Text */
+  --color-text-primary: #1a2e1f;
+  --color-text-secondary: #3d5a47;
+  --color-text-muted: #4d6856;
+  --color-text-on-primary: #ffffff;
+  --color-text-on-dark: #f9f5f2;
+
+  /* Border */
+  --color-border-light: #e2ebe6;
+  --color-border-medium: #c5d9cc;
+  --color-border-dark: #9dbdad;
+
+  /* Semantic */
+  --color-success: #107535;
+  --color-warning: #b35f00;
+  --color-error: #cc0000;
+
+  /* --- Typography --- */
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* --- Spacing Scale --- */
+  --spacing-section: clamp(5rem, 10vw, 8rem);
+  --spacing-section-sm: clamp(3rem, 6vw, 5rem);
+
+  /* --- Border Radius --- */
+  --radius-card: 1.25rem;
+  --radius-button: 9999px;
+  --radius-input: 0.75rem;
+  --radius-badge: 9999px;
+
+  /* --- Shadows --- */
+  --shadow-card: 0 4px 24px -4px rgba(6, 95, 70, 0.08), 0 1px 8px -2px rgba(6, 95, 70, 0.06);
+  --shadow-card-hover: 0 20px 48px -8px rgba(6, 95, 70, 0.15), 0 8px 16px -4px rgba(6, 95, 70, 0.08);
+  --shadow-nav: 0 1px 24px -4px rgba(26, 46, 31, 0.12);
+  --shadow-button: 0 4px 16px -2px rgba(255, 134, 72, 0.35);
+  --shadow-button-green: 0 4px 16px -2px rgba(6, 95, 70, 0.30);
+  --shadow-glow-primary: 0 0 40px rgba(255, 134, 72, 0.2);
+  --shadow-glow-secondary: 0 0 40px rgba(6, 95, 70, 0.15);
+
+  /* --- Motion --- */
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-micro: 150ms;
+  --duration-fast: 250ms;
+  --duration-base: 400ms;
+  --duration-slow: 600ms;
+  --duration-xslow: 800ms;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-white);
+  line-height: 1.6;
+  font-size: clamp(15px, 1.1vw, 17px);
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   FLUID TYPOGRAPHY SCALE
+   ============================================================ */
+
+.text-hero {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 7vw, 7rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.text-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.text-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.text-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.text-subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.5vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.text-body-lg {
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+.text-body {
+  font-size: clamp(0.9375rem, 1vw, 1.0625rem);
+  line-height: 1.7;
+}
+
+.text-caption {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.text-overline {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   LAYOUT UTILITIES
+   ============================================================ */
+
+.container-site {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+}
+
+.container-content {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: 800px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+.section-padding {
+  padding-block: var(--spacing-section);
+}
+
+.section-padding-sm {
+  padding-block: var(--spacing-section-sm);
+}
+
+/* ============================================================
+   GRADIENT UTILITIES
+   ============================================================ */
+
+.gradient-primary {
+  background: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-600));
+}
+
+.gradient-green {
+  background: linear-gradient(135deg, var(--color-secondary-700), var(--color-secondary-800));
+}
+
+.gradient-warm {
+  background: linear-gradient(135deg, #fdf8f5 0%, #f0f7f4 100%);
+}
+
+.gradient-hero-overlay {
+  background: linear-gradient(
+    160deg,
+    rgba(6, 95, 70, 0.75) 0%,
+    rgba(6, 95, 70, 0.55) 40%,
+    rgba(255, 134, 72, 0.30) 100%
+  );
+}
+
+.gradient-text-primary {
+  background: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-700));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-green {
+  background: linear-gradient(135deg, var(--color-secondary-600), var(--color-secondary-800));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   BUTTON STYLES
+   ============================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  border-radius: var(--radius-button);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: 
+    transform var(--duration-fast) var(--ease-out-expo),
+    box-shadow var(--duration-fast) var(--ease-out-expo),
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-primary-400);
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  background: var(--color-primary-500);
+  color: white;
+  box-shadow: var(--shadow-button);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-600);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -4px rgba(255, 134, 72, 0.45);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--color-secondary-700);
+  color: white;
+  box-shadow: var(--shadow-button-green);
+}
+
+.btn-secondary:hover {
+  background: var(--color-secondary-800);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -4px rgba(6, 95, 70, 0.40);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-secondary-700);
+  border: 2px solid var(--color-secondary-700);
+}
+
+.btn-outline:hover {
+  background: var(--color-secondary-700);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn-outline-white {
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255,255,255,0.7);
+}
+
+.btn-outline-white:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: white;
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-secondary-700);
+}
+
+.btn-ghost:hover {
+  background: var(--color-surface-sage);
+}
+
+.btn-sm {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+}
+
+.btn-lg {
+  padding: 1.125rem 2.5rem;
+  font-size: 1.0625rem;
+}
+
+/* ============================================================
+   CARD STYLES
+   ============================================================ */
+
+.card {
+  background: white;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: 
+    transform var(--duration-base) var(--ease-out-expo),
+    box-shadow var(--duration-base) var(--ease-out-expo);
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card-sage {
+  background: var(--color-surface-sage);
+}
+
+.card-warm {
+  background: var(--color-surface-warm);
+}
+
+/* ============================================================
+   FOCUS & ACCESSIBILITY
+   ============================================================ */
+
+:focus-visible {
+  outline: 3px solid var(--color-primary-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-secondary-700);
+  color: white;
+  font-weight: 700;
+  border-radius: 0 0 0.5rem 0.5rem;
+  z-index: 9999;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-warm);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-medium);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-secondary-400);
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   SELECTION
+   ============================================================ */
+
+::selection {
+  background: var(--color-primary-200);
+  color: var(--color-secondary-900);
+}
+
+/* ============================================================
+   SECTION DIVIDER
+   ============================================================ */
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border-light), transparent);
+  margin-block: 0;
+}
+
+/* ============================================================
+   SMOOTH ENTRANCE ANIMATIONS (FALLBACK CSS)
+   ============================================================ */
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s var(--ease-out-expo);
+}
+
+.fade-up.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.fade-in.in-view {
+  opacity: 1;
+}
+
+/* ============================================================
+   TRUST BADGE ANIMATIONS
+   ============================================================ */
+
+@keyframes trust-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.trust-scroll-track {
+  animation: trust-scroll 30s linear infinite;
+}
+
+.trust-scroll-track:hover {
+  animation-play-state: paused;
+}
+
+/* ============================================================
+   CUSTOM FORM ELEMENTS
+   ============================================================ */
+
+.input {
+  width: 100%;
+  padding: 0.875rem 1.25rem;
+  border: 2px solid var(--color-border-light);
+  border-radius: var(--radius-input);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+  background: white;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--color-secondary-500);
+  box-shadow: 0 0 0 4px rgba(6, 95, 70, 0.1);
+}
+
+.input.error {
+  border-color: var(--color-error);
+}
+
+.input.error:focus {
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+}
+
+.label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+/* ============================================================
+   PROGRESS INDICATOR (WIZARD)
+   ============================================================ */
+
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.step-dot {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.step-dot.active {
+  background: var(--color-secondary-700);
+  color: white;
+}
+
+.step-dot.completed {
+  background: var(--color-primary-500);
+  color: white;
+}
+
+.step-dot.pending {
+  background: var(--color-surface-sage);
+  color: var(--color-text-muted);
+}
+
+.step-line {
+  height: 2px;
+  width: 2rem;
+  background: var(--color-border-light);
+  transition: background 0.3s ease;
+}
+
+.step-line.completed {
+  background: var(--color-primary-400);
 }
