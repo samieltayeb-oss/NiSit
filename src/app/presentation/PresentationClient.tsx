@@ -124,26 +124,26 @@ export default function PresentationClient() {
     <div className="bg-slate-950 text-white font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
       
       {/* NAVIGATION BAR */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80 py-3 px-6">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-bold text-xs uppercase tracking-widest text-slate-300">
+      <div className="fixed top-0 left-0 right-0 z-50 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80 py-2.5 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+            <span className="font-bold text-[11px] sm:text-xs uppercase tracking-wider text-slate-300 truncate">
               NEXORA EXECUTIVE PITCH
             </span>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             <Link
               href="/"
-              className="text-xs font-semibold text-slate-300 hover:text-white transition-colors flex items-center gap-1"
+              className="text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white transition-colors hidden sm:flex items-center gap-1"
             >
-              Live Site <ExternalLink size={12} />
+              Live Site <ExternalLink size={11} />
             </Link>
             <Link
               href="/proposal"
-              className="px-4 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-all shadow-md"
+              className="px-3.5 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px] sm:text-xs transition-all shadow-md whitespace-nowrap"
             >
-              Commercial Proposal →
+              Proposal →
             </Link>
           </div>
         </div>
