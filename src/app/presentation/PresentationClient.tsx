@@ -264,10 +264,10 @@ export default function PresentationClient() {
           {/* Photo Gallery Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { title: 'Children & Youth', image: '/images/children-youth.jpg', tag: 'FSCD Support' },
-              { title: 'Adult Independence', image: '/images/adult-independence.jpg', tag: 'PDD Support' },
-              { title: 'Senior Companionship', image: '/images/senior-care.jpg', tag: 'Private Pay' },
-              { title: 'Community Access', image: '/images/community-access.jpg', tag: 'Social Outings' },
+              { title: 'Children & Youth', image: '/images/children-youth-new.jpg', tag: 'FSCD Support' },
+              { title: 'Adult Independence', image: '/images/adult-independence-new.jpg', tag: 'PDD Support' },
+              { title: 'Senior Companionship', image: '/images/senior-care-new.jpg', tag: 'Private Pay' },
+              { title: 'Community Access', image: '/images/community-access-new.jpg', tag: 'Social Outings' },
             ].map((card) => (
               <div key={card.title} className="group relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 aspect-[4/3] sm:aspect-[3/4]">
                 <Image
