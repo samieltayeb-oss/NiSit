@@ -42,7 +42,7 @@ const PROPOSAL_CONFIG = {
   },
   agency: {
     name: 'NEXORA Digital Agency',
-    contact: 'sam@necora.io',
+    contact: 'sam@nexora.io',
   },
   pricing: {
     standard: 19500,
@@ -711,7 +711,7 @@ Investment: CAD $${PROPOSAL_CONFIG.pricing.launch.toLocaleString()}`,
                 <ArrowRight size={18} />
               </button>
               <a
-                href={`mailto:sam@necora.io?subject=Discussion%20regarding%20NiSit%20Proposal%20${PROPOSAL_CONFIG.id}`}
+                href={`mailto:sam@nexora.io?subject=Discussion%20regarding%20NiSit%20Proposal%20${PROPOSAL_CONFIG.id}`}
                 className="px-8 py-4 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-bold text-base border border-slate-700 transition-all cursor-pointer inline-flex items-center justify-center gap-2"
               >
                 <span>DISCUSS PROPOSAL</span>
