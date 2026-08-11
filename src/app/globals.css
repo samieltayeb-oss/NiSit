@@ -621,19 +621,25 @@ body {
     text-shadow: none !important;
   }
 
-  /* 2. Hide global layout chrome (Navbar, Footer, StickyActionBar) */
+  /* 2. Hide global layout chrome, decorative elements & interactive items */
   header,
   footer,
   nav,
   .skip-link,
-  .print\:hidden {
+  .print\:hidden,
+  .pointer-events-none,
+  [class*="blur-"],
+  [class*="backdrop-blur"] {
     display: none !important;
   }
 
-  /* 3. Reset document flow so pagination is clean and unbounded */
+  /* 3. Reset document container flow */
   html,
   body,
-  main {
+  main,
+  div,
+  section,
+  article {
     overflow: visible !important;
     height: auto !important;
     min-height: 0 !important;
@@ -643,9 +649,10 @@ body {
     color: #0f172a !important;
     margin: 0 !important;
     padding: 0 !important;
+    float: none !important;
   }
 
-  /* 4. Disable motion transforms and clipping */
+  /* 4. Disable motion animations and transforms */
   [style*="transform"],
   [style*="opacity"] {
     transform: none !important;
@@ -655,33 +662,53 @@ body {
     animation: none !important;
   }
 
-  div,
-  section,
-  article {
-    overflow: visible !important;
-    max-height: none !important;
-  }
-
+  /* 5. Clean pagination rules - ALLOW sections to break naturally */
   section {
-    break-inside: avoid-page;
-    page-break-inside: avoid;
-    margin-bottom: 2rem !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    margin-bottom: 1.25rem !important;
+    padding-bottom: 0 !important;
   }
 
-  /* 5. Force text visibility on dark/accent backgrounds */
+  h1, h2, h3, h4 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* Compact spacing for print */
+  .space-y-16 > :not([hidden]) ~ :not([hidden]),
+  .space-y-24 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1.25rem !important;
+  }
+
+  .py-10, .py-16, .py-24, .py-14, .p-8, .p-10, .p-12, .p-14 {
+    padding: 0.75rem !important;
+  }
+
+  /* 6. Preserve exact text visibility on dark cards */
   .bg-slate-900 {
     background-color: #0f172a !important;
     color: #ffffff !important;
+    border-radius: 1rem !important;
   }
 
   .bg-emerald-900 {
     background-color: #064e3b !important;
     color: #ffffff !important;
+    border-radius: 1rem !important;
   }
 
   .bg-emerald-500 {
     background-color: #10b981 !important;
     color: #022c22 !important;
+  }
+
+  .bg-white {
+    background-color: #ffffff !important;
+  }
+
+  .bg-slate-50 {
+    background-color: #f8fafc !important;
   }
 
   .text-white {
@@ -704,16 +731,29 @@ body {
     color: #34d399 !important;
   }
 
+  .text-emerald-700 {
+    color: #047857 !important;
+  }
+
   .text-slate-300 {
     color: #cbd5e1 !important;
+  }
+
+  .text-slate-400 {
+    color: #94a3b8 !important;
   }
 
   .text-slate-600 {
     color: #475569 !important;
   }
 
+  .text-slate-700 {
+    color: #334155 !important;
+  }
+
   .text-slate-900 {
     color: #0f172a !important;
   }
 }
+
 
