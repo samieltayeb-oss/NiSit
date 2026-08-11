@@ -236,9 +236,23 @@ export default function Footer() {
       {/* Copyright bar */}
       <div className="border-t border-white/10 pb-[max(1.5rem,calc(1.5rem+env(safe-area-inset-bottom)))]">
         <div className="container-site py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white/40" style={{ fontFamily: 'var(--font-display)' }}>
-            © {currentYear} Nisit Care Homes Inc. All rights reserved. Calgary, Alberta.
-          </p>
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-xs text-white/40">
+            <p style={{ fontFamily: 'var(--font-display)' }}>
+              © {currentYear} Nisit Care Homes Inc. All rights reserved. Calgary, Alberta.
+            </p>
+            <span className="hidden sm:inline text-white/20">|</span>
+            <p style={{ fontFamily: 'var(--font-display)' }}>
+              Built by{' '}
+              <a
+                href="https://nexora.io"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/60 hover:text-primary-400 font-semibold transition-colors underline underline-offset-2"
+              >
+                NEXORA
+              </a>
+            </p>
+          </div>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="text-xs text-white/40 hover:text-white/70 transition-colors">
               Privacy Policy
