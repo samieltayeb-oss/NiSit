@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/presentation', '/presentation/'],
+        disallow: ['/presentation', '/presentation/', '/proposal', '/proposal/'],
       },
     ],
     sitemap: 'https://nisitcare.ca/sitemap.xml',
