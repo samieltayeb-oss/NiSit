@@ -42,7 +42,7 @@ const PROPOSAL_CONFIG = {
   },
   agency: {
     name: 'NEXORA Digital Agency',
-    contact: 'sam@nexora.io',
+    contact: 'sam@nexorayyc.io',
   },
   pricing: {
     standard: 19500,

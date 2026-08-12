@@ -244,7 +244,7 @@ export default function Footer() {
             <p style={{ fontFamily: 'var(--font-display)' }}>
               Built by{' '}
               <a
-                href="https://nexora.io"
+                href="https://nexorayyc.io"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-white/60 hover:text-primary-400 font-semibold transition-colors underline underline-offset-2"
